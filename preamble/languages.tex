@@ -1,0 +1,83 @@
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % WITHOUT Polyglossia
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Set Shobhika as main Devanagari font (bundled under fonts/)
+\newfontfamily\devanagarifont[
+  Script=Devanagari,
+  Path=fonts/,
+  UprightFont=Shobhika-Regular.otf,
+  BoldFont=Shobhika-Bold.otf
+]{Shobhika}
+
+% Helper macros: define font families with optional bundled files.
+% #1: control sequence (e.g., \textbengali)
+% #2: options (e.g., Script=Bengali or Scale=0.95)
+% #3: filename in fonts/ (e.g., NotoSerifBengali-Regular.ttf)
+% #4: font name as seen by fontspec (e.g., Noto Serif Bengali)
+\newcommand{\IKSDefineFontFamily}[4]{%
+  \IfFileExists{fonts/#3}{%
+    \newfontfamily#1[#2,Path=fonts/,UprightFont=#3]{#4}%
+  }{%
+    \newfontfamily#1[#2]{#4}%
+  }%
+}
+
+% Variant with explicit bold font.
+% #1: control sequence, #2: options, #3: regular filename,
+% #4: bold filename, #5: font name.
+\newcommand{\IKSDefineFontFamilyWithBold}[5]{%
+  \IfFileExists{fonts/#3}{%
+    \newfontfamily#1[#2,Path=fonts/,UprightFont=#3,BoldFont=#4]{#5}%
+  }{%
+    \newfontfamily#1[#2]{#5}%
+  }%
+}
+
+% Noto Serif (Latin; transliteration)
+\IKSDefineFontFamilyWithBold{\textiso}{Scale=0.95}%
+  {NotoSerif-Regular.ttf}{NotoSerif-Bold.ttf}{Noto Serif}
+\IKSDefineFontFamilyWithBold{\textIso}{Scale=0.95}%
+  {NotoSerif-Regular.ttf}{NotoSerif-Bold.ttf}{Noto Serif}
+\IKSDefineFontFamilyWithBold{\textISO}{Scale=0.95}%
+  {NotoSerif-Regular.ttf}{NotoSerif-Bold.ttf}{Noto Serif}
+
+% Emoji
+\IKSDefineFontFamily{\textemoji}{}{NotoEmoji-Regular.ttf}{Noto Emoji}
+
+% Script-specific Noto families (with bundled fallback)
+\IKSDefineFontFamily{\textsanskrit}{Script=Devanagari}%
+  {NotoSerifDevanagari-Regular.ttf}{Noto Serif Devanagari}
+\IKSDefineFontFamily{\texthindi}{Script=Devanagari}%
+  {NotoSerifDevanagari-Regular.ttf}{Noto Serif Devanagari}
+\IKSDefineFontFamily{\textmarathi}{Script=Devanagari}%
+  {NotoSerifDevanagari-Regular.ttf}{Noto Serif Devanagari}
+
+\IKSDefineFontFamily{\textbengali}{Script=Bengali}%
+  {NotoSerifBengali-Regular.ttf}{Noto Serif Bengali}
+\IKSDefineFontFamily{\textkannada}{Script=Kannada}%
+  {NotoSerifKannada-Regular.ttf}{Noto Serif Kannada}
+\IKSDefineFontFamily{\textmalayalam}{Script=Malayalam}%
+  {NotoSerifMalayalam-Regular.ttf}{Noto Serif Malayalam}
+\IKSDefineFontFamily{\texttelugu}{Script=Telugu}%
+  {NotoSerifTelugu-Regular.ttf}{Noto Serif Telugu}
+\IKSDefineFontFamily{\texttamil}{Script=Tamil}%
+  {NotoSerifTamil-Regular.ttf}{Noto Serif Tamil}
+
+\newcommand{\iso}[1]{{\textiso{#1}}}
+\newcommand{\Iso}[1]{{\textIso{#1}}}
+\newcommand{\ISO}[1]{{\textISO{#1}}}
+
+% Convenience variants used in slides
+\newcommand{\isoc}[1]{\iso{#1}}
+\newcommand{\isot}[1]{\Iso{#1}}
+\newcommand{\isol}[1]{\iso{#1}}
+
+\newcommand{\san}[1]{{\textsanskrit{#1}}}
+\newcommand{\hin}[1]{{\texthindi{#1}}}
+\newcommand{\mar}[1]{{\textmarathi{#1}}}
+\newcommand{\ben}[1]{{\textbengali{#1}}}
+\newcommand{\kan}[1]{{\textkannada{#1}}}
+\newcommand{\mal}[1]{{\textmalayalam{#1}}}
+\newcommand{\tel}[1]{{\texttelugu{#1}}}
+\newcommand{\tam}[1]{{\texttamil{#1}}}

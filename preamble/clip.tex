@@ -1,0 +1,67 @@
+\newcounter{clipcode}
+\setcounter{clipcode}{0}
+
+% ----------------------------------------------------------
+\makeatletter
+% ----------------------------------------------------------
+
+% write a macro definition to the aux file safely
+\newcommand{\clipauxdef}[2]{%
+  \immediate\write\@auxout{%
+    \string\expandafter\string\gdef
+    \string\csname\space #1\string\endcsname{#2}%
+  }%
+}
+
+% total frames in the current clip (excluding the clip titlepage which is frame 0)
+\newcommand{\cliptotal}{%
+  \@ifundefined{clipframes@\arabic{clipcode}}{??}{%
+    \csname clipframes@\arabic{clipcode}\endcsname
+  }%
+}
+
+% ----------------------------------------------------------
+% close the current clip
+
+\newcommand{\closecurrentclip}{%
+  \ifnum\value{clipcode}>0\relax
+    \clipauxdef{clipframes@\arabic{clipcode}}{\arabic{framenumber}}%
+  \fi
+}
+
+% ----------------------------------------------------------
+% start a new clip (titlepage + reset numbering)
+
+\newcommand{\startclip}{%
+  % close previous clip if exists
+  \closecurrentclip
+
+  % new clip id
+  \stepcounter{clipcode}%
+
+  % make titlepage show as frame 0; next content frame becomes 1
+  \setcounter{framenumber}{-1}%
+
+  {
+  \setbeamertemplate{headline}{}
+  \setbeamertemplate{footline}{\ikscopyright}
+  \begin{frame}
+    \moveup
+    \moveup
+    \titlepage
+  \end{frame}%
+  }
+}
+
+% ----------------------------------------------------------
+% ensure the last clip is properly closed at the end of document
+
+\AtEndDocument{%
+  \closecurrentclip
+  % force immediate write to aux file
+  \immediate\write\@auxout{}%
+}
+
+% ----------------------------------------------------------
+\makeatother
+% ----------------------------------------------------------

@@ -1,0 +1,81 @@
+% Template module (2/2): Language macro features
+%
+% This file demonstrates the template-provided language macros (commands),
+% not generic LaTeX features.
+
+\section{Language Features}
+
+\subsection{Romanized Text (\texttt{\textbackslash iso}, \texttt{\textbackslash Iso})}
+
+\begin{frame}[rightlogos]{Romanized Text Styling (Font Only)}
+	\moveup
+	\begin{itemize}
+		\item These commands do \emph{not} transliterate; they only apply a font to already-romanized text
+		\item Use your transliteration workflow/tooling (e.g. a Python script) first, then wrap the output
+		\item Available: \texttt{\textbackslash iso\{...\}}
+		\item Available: \texttt{\textbackslash Iso\{...\}}
+		\item Available: \texttt{\textbackslash ISO\{...\}}
+		\item Example (already romanized): \iso{saṁskṛta}, \Iso{Pāṇini}, \ISO{BHĀRATĪYA}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: romanized text styling frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[rightlogos]{...}
+    \begin{itemize}
+        \item ...
+        \item Example: \iso{...}, \Iso{...}, \ISO{...}
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\subsection{Indic Scripts (Examples)}
+
+\begin{frame}[rightlogos,instructorvideotop]{Indic Script Macros}
+	\moveup
+	\begin{itemize}
+		\item Devanagari (Sanskrit): \san{अथ योगानुशासनम्}
+		\item Hindi: \hin{भारत}
+		\item Bengali: \ben{বাংলা}
+		\item Tamil: \tam{தமிழ்}
+		\item Kannada: \kan{ಕನ್ನಡ}
+		\item Malayalam: \mal{മലയാളം}
+		\item Telugu: \tel{తెలుగు}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: indic scripts frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[rightlogos,instructorvideotop]{...}
+    \begin{itemize}
+        \item Devanagari (Sanskrit): \san{...}
+        \item Hindi: \hin{...}
+        \item Bengali: \ben{...}
+        \item Tamil: \tam{...}
+        \item Kannada: \kan{...}
+        \item Malayalam: \mal{...}
+        \item Telugu: \tel{...}
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\subsection{What’s Available}
+
+\begin{frame}[rightlogos]{Language Macros In This Template}
+	\moveup
+	\begin{itemize}
+		\item Romanized text font: \texttt{\textbackslash iso\{...\}}
+		\item Romanized text font: \texttt{\textbackslash Iso\{...\}}
+		\item Romanized text font: \texttt{\textbackslash ISO\{...\}}
+		\item Devanagari: \texttt{\textbackslash san\{...\}}
+		\item Hindi: \texttt{\textbackslash hin\{...\}}
+		\item Bengali: \texttt{\textbackslash ben\{...\}}
+		\item Tamil: \texttt{\textbackslash tam\{...\}}
+		\item Kannada: \texttt{\textbackslash kan\{...\}}
+		\item Malayalam: \texttt{\textbackslash mal\{...\}}
+		\item Telugu: \texttt{\textbackslash tel\{...\}}
+		\item Emoji (optional): \texttt{\textbackslash textemoji\{...\}}
+	\end{itemize}
+\end{frame}

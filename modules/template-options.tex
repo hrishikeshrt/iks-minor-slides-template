@@ -1,0 +1,106 @@
+% Template module (1/2): Template-specific features
+%
+% This file demonstrates only:
+%   - Per-frame overlay options: rightlogos, instructorvideotop, instructorvideobottom
+%   - Recording breaks / clip numbering via \startclip (controlled from the main deck)
+%
+% See the companion language template for language macro demos.
+
+\section{Template Features}
+\subsection{Frame Options}
+
+\begin{frame}[rightlogos]{Frame Option: \texttt{rightlogos}}
+	\moveup
+	\begin{itemize}
+		\item Adds ministry + IKS logos at the bottom-right
+		\item Apply per frame using: \texttt{[rightlogos]}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: \texttt{rightlogos} frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[rightlogos]{Frame Option: rightlogos}
+    \begin{itemize}
+        \item ...
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[rightlogos,instructorvideotop]{Frame Option: \texttt{instructorvideotop}}
+	\moveup
+	\begin{itemize}
+		\item Adds the instructor video placeholder\\ at the top-right
+		\item Options can be combined by\\ comma-separating them in \texttt{[...]}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: \texttt{instructorvideotop} frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[rightlogos,instructorvideotop]{...}
+    \begin{itemize}
+        \item ...
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[instructorvideobottom]{Frame Option: \texttt{instructorvideobottom}}
+	\moveup
+	\begin{itemize}
+		\item Adds the instructor video placeholder at the bottom-right
+		\item Apply per frame using: \texttt{[instructorvideobottom]}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: \texttt{instructorvideobottom} frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[instructorvideobottom]{...}
+    \begin{itemize}
+        \item ...
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[nofooter]{Frame Option: \texttt{nofooter}}
+	\moveup
+	\begin{itemize}
+		\item Use for recap/agenda/continuity slides (e.g. “Last lecture we covered…”)
+		\item Hides the standard footer bar (title/author/frame count)
+		\item Still shows the copyright notice
+		\item Does not increment the clip frame count
+		\item Apply per frame using: \texttt{[nofooter]}
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: \texttt{nofooter} frame}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\begin{frame}[nofooter]{...}
+    \begin{itemize}
+        \item ...
+    \end{itemize}
+% ... end frame ...
+\end{lstlisting}
+\end{frame}
+
+\subsection{Clips (\texttt{\textbackslash startclip})}
+
+\begin{frame}[rightlogos]{Recording Breaks With \texttt{\textbackslash startclip}}
+	\moveup
+	\begin{itemize}
+		\item The footer shows \texttt{frame / total\_frames\_in\_this\_clip}
+		\item Use \texttt{\textbackslash startclip} to begin a new recording unit (frame counts reset per clip)
+		\item Put \texttt{\textbackslash startclip} between major chunks of content
+	\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Source: starting a new clip}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\startclip
+% ... content for clip 1 ...
+
+\startclip
+% ... content for clip 2 ...
+\end{lstlisting}
+\end{frame}

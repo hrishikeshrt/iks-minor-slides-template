@@ -1,0 +1,255 @@
+% ---------------------------
+% TITLE PAGE CONTENT
+% ---------------------------
+\newcommand{\longtitle}{\textcolor{warmgold}{\firamedium\normalsize IKS Minor Programme\\[-0.75em]{\normalsize Bh\={a}rat\={i}ya-Praj\~{n}\={a} Pra\'{s}ik\d{s}a\d{n}a K\={a}ryakrama}}}
+\subtitle{\bf \Large \coursename\\\normalsize \minorcode}
+\newcommand{\longauthor}{\Large \bf \modulename}
+\newcommand{\longinstitute}{\bf \topicname}
+\newcommand{\longdate}{\large \bf \instructorname}
+
+\hypersetup{pdftitle=\modulename,pdfdisplaydoctitle}
+
+% ---------------------------
+% COPYRIGHT NOTICE
+% ---------------------------
+
+\newcommand{\ikscopyright}{
+  \tiny
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=1.25ex,center]{title in head/foot}
+    Content \copyright{} IKS Division, Ministry of Education, Government of India. All rights reserved.
+  \end{beamercolorbox}
+}
+
+\newcommand{\ikscopyrightdark}{
+  \tiny
+  \begin{beamercolorbox}[wd=1.01\paperwidth,ht=2.25ex,dp=1ex,center]{frametitle}
+    Content \copyright{} IKS Division, Ministry of Education, Government of India. All rights reserved.
+  \end{beamercolorbox}
+}
+
+% ---------------------------
+% FOOTLINE CONTENT
+% ---------------------------
+\newcommand{\shorttitle}{\modulename}
+\newcommand{\shortauthor}{\coursename}
+\newcommand{\shortinstitute}{\coursecode}
+\newcommand{\shortdate}{}
+
+% ---------------------------
+% SLIDE FORMATTING
+% ---------------------------
+
+\mode<presentation>
+{
+	%\usetheme{CambridgeUS}
+	\usetheme{Singapore}
+	% \usetheme{metropolis}
+	%\usecolortheme{dolphin}
+
+	% Fira Sans
+	% \setmainfont{Fira Sans}
+	\usepackage[sfdefault,light]{FiraSans}
+	\renewcommand{\familydefault}{\sfdefault}  % Set sans-serif font as the default
+	\renewcommand{\bf}{\firamedium}
+
+    % ---------------------------
+    % COLOR THEME (Warm Academic)
+    % ---------------------------
+    \definecolor{deepbrown}{HTML}{5A3825}     % Rich warm brown
+    \definecolor{warmgold}{HTML}{C8A951}      % Accent gold
+    \definecolor{warmergold}{HTML}{886911}      % Accent gold
+
+    \definecolor{cream}{HTML}{FCF8F9}         % Light background
+    \definecolor{textgray}{RGB}{40,40,40}
+
+    \setbeamercolor{background canvas}{bg=cream}
+    \setbeamercolor{structure}{fg=deepbrown}
+    \setbeamercolor{frametitle}{bg=deepbrown, fg=white}
+    \setbeamercolor{title}{fg=deepbrown}
+    \setbeamercolor{itemize item}{fg=warmgold}
+    \setbeamercolor{normal text}{fg=textgray}
+
+    \setbeamertemplate{navigation symbols}{}
+    \setbeamerfont{title}{size=\LARGE}
+    \setbeamerfont{frametitle}{size=\large}
+
+    \setbeamercolor{section in head/foot}{fg=black}
+    % \setbeamercolor{subsection in head/foot}{fg=<color>, bg=<color>}
+    % \setbeamercolor{navigation symbols}{fg=blue, bg=green}
+    % \setbeamercolor{structure}{fg=<color>}
+    % ---------------------------
+
+	% \usefonttheme{professionalfonts}
+	\setbeamercovered{invisible}
+    \setbeamertemplate{frametitle}[default][left]
+	\setbeamertemplate{navigation symbols}{}
+	\setbeamertemplate{blocks}[rounded][shadow=true]
+    \setbeamercolor{block title}{use=structure,fg=white,bg=structure.fg!75!black}
+    \setbeamersize{text margin left=10pt}
+}
+
+% Use module/topic name as subtitle on title page
+\title[\shorttitle]{
+    {
+    \includegraphics[height=0.10\textheight]{moelogo.png} \quad
+    \includegraphics[height=0.11\textheight]{ikslogo.png} \quad
+    %\includegraphics[height=0.10\textheight]{moelogo.png} \quad
+    %\includegraphics[height=0.10\textheight]{ugclogo.png}
+    \\[3mm]
+    \longtitle
+    }
+}
+
+\author[\shortauthor]
+{
+	\textcolor{warmergold}
+	{%\footnotesize
+		\longauthor
+	}
+}
+
+\institute[\shortinstitute]
+{
+	\textcolor{deepbrown}
+	{\footnotesize
+		\longinstitute
+	}
+}
+
+\date[\shortdate]
+{
+	% \textcolor{deepbrown}{\longdate}\\
+	\textcolor{warmgold}{\footnotesize \longdate}
+    %\\[10mm]
+}
+
+\makeatletter
+\newcommand{\IKSCopyrightNoticeBar}{%
+  \hspace*{-1mm}\hbox{\ikscopyrightdark}%
+}
+
+\newif\ifIKSCopyrightOnlyFootline
+\IKSCopyrightOnlyFootlinefalse
+
+\setbeamertemplate{footline}%{infolines theme}
+{%
+  \leavevmode%
+  \ifIKSCopyrightOnlyFootline
+    \IKSCopyrightNoticeBar
+  \else
+    \hbox{%
+    \begin{beamercolorbox}[wd=0.20\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.60\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}\insertshortauthor\expandafter\beamer@ifempty\expandafter{\beamer@shortinstitute}{}{~~(\insertshortinstitute)}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.20\paperwidth,ht=2.25ex,dp=1ex,right]
+    %{date in head/foot}%
+    {title in head/foot}%
+      \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+      % \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+      \insertframenumber{} / \cliptotal \hspace*{2ex}
+    \end{beamercolorbox}}%
+    \vskip0pt%
+    \IKSCopyrightNoticeBar
+  \fi
+}%
+\makeatother
+
+% ---------------------------
+% FRAME OVERLAY HELPERS
+% ---------------------------
+\newcommand{\IKSRightLogosOverlay}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east, xshift=-1cm, yshift=0.74cm] at (current page.south east)
+      {\includegraphics[height=0.6cm]{moelogo.png}};
+      \node[anchor=south east, xshift=-0.1cm, yshift=0.7cm] at (current page.south east)
+          {\includegraphics[height=0.7cm]{ikslogo.png}};
+        % \node[anchor=south east, xshift=-0.1cm, yshift=0.74cm] at (current page.south east)
+        %     {}; % Optional third logo slot (e.g. ugclogo.png)
+    \end{tikzpicture}%
+}
+
+\newcommand{\IKSInstructorVideoOverlayTop}{%
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north east, xshift=-0.02cm, yshift=-1.6cm] at (current page.north east)
+            {\fbox{\parbox[c][2.25cm][c]{3cm}{\centering Instructor Video Here}}};
+    \end{tikzpicture}%
+}
+
+\newcommand{\IKSInstructorVideoOverlayBottom}{%
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=south east, xshift=-0.02cm, yshift=0.7cm] at (current page.south east)
+            {\fbox{\parbox[c][2.25cm][c]{3cm}{\centering Instructor Video Here}}};
+    \end{tikzpicture}%
+}
+
+% ---------------------------
+% FRAME OPTIONS: rightlogos, instructorvideo
+% ---------------------------
+\makeatletter
+
+% Per-frame overlay state (global, reset for each frame)
+\def\beamer@iksrightlogos{}
+\def\beamer@iksinstructorvideotop{}
+\def\beamer@iksinstructorvideobottom{}
+
+\define@key{beamerframe}{rightlogos}[true]{%
+  \gdef\beamer@iksrightlogos{\IKSRightLogosOverlay}%
+}
+\define@key{beamerframe}{instructorvideotop}[true]{%
+  \gdef\beamer@iksinstructorvideotop{\IKSInstructorVideoOverlayTop}%
+}
+\define@key{beamerframe}{instructorvideobottom}[true]{%
+  \gdef\beamer@iksinstructorvideobottom{\IKSInstructorVideoOverlayBottom}%
+}
+\define@key{beamerframe}{nofooter}[true]{%
+  \global\IKSCopyrightOnlyFootlinetrue%
+  \setkeys{beamerframe}{noframenumbering}%
+}
+\define@key{beamerframe}{recap}[true]{%
+  \setkeys{beamerframe}{nofooter}%
+}
+\define@key{beamerframe}{copyrightonly}[true]{%
+  \setkeys{beamerframe}{nofooter}%
+}
+\define@key{beamerframe}{nofooterbar}[true]{%
+  \setkeys{beamerframe}{nofooter}%
+}
+
+% Inject overlays as part of the frame background
+\addtobeamertemplate{background}{%
+  \beamer@iksrightlogos
+  \beamer@iksinstructorvideotop
+  \beamer@iksinstructorvideobottom
+}{}
+
+% Reset overlays at the beginning of each frame (before frame
+% options are applied) so that only options on that frame affect
+% the overlays. We hook into beamer's internal frame starter
+% \beamer@@@@frame, which is executed for every frame.
+\def\beamer@iksreset{%
+  \gdef\beamer@iksrightlogos{}%
+  \gdef\beamer@iksinstructorvideotop{}%
+  \gdef\beamer@iksinstructorvideobottom{}%
+  \global\IKSCopyrightOnlyFootlinefalse%
+}
+\pretocmd{\beamer@@@@frame}{\beamer@iksreset}{}{}
+
+\makeatother
+
+% ---------------------------
+% SECTION INTRO TEMPLATE
+% ---------------------------
+\newcommand{\UnitIntro}[1]{
+\begin{frame}[plain,rightlogos,instructorvideotop]
+    \vfill
+    \begin{flushleft}
+        {\color{deepbrown}\LARGE\textbf{#1}}\\[0.3cm]
+        \rule{9cm}{1pt}\\[0.3cm]
+        \textbf{Instructor:} \insertshortauthor
+    \end{flushleft}
+    \vfill
+\end{frame}
+}
