@@ -20,9 +20,11 @@
 *.vrb
 *.xdv
 
-# Default build output in this repo
-slides.pdf
+# Default build output in this repo (do not commit)
+/slides.pdf
 
+# Published artifact (kept in repo for GitHub viewing)
+!docs/slides.pdf
 # OS / editor noise
 .DS_Store
 Thumbs.db

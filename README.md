@@ -12,6 +12,7 @@ make           # builds slides.pdf via latexmk/xelatex
 make clean     # removes latexmk aux files
 make clear     # clean + delete slides.pdf
 ```
+Latest compiled deck PDF: [docs/slides.pdf](docs/slides.pdf).
 `content.tex` controls which module is compiled. By default it includes `modules/template-options.tex`; point it to another module or make it aggregate multiple inputs as needed.
 
 ## Using the Template

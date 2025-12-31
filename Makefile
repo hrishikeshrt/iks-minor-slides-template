@@ -1,12 +1,13 @@
 TEX=slides
 PDF=$(TEX).pdf
+PUBLISHED=docs/slides.pdf
 
 SRC=$(TEX).tex \
 	preamble.tex preamble/*.tex \
 	content.tex \
 	modules/*.tex
 
-.PHONY: all clean clear
+.PHONY: all clean clear publish
 
 all: $(PDF)
 
@@ -18,3 +19,9 @@ clean:
 
 clear: clean
 	rm -f $(PDF)
+
+publish: $(PUBLISHED)
+
+$(PUBLISHED): $(PDF)
+	mkdir -p docs
+	cp -f $(PDF) $(PUBLISHED)
