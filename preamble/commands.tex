@@ -1,6 +1,24 @@
 \newcommand{\highlight}[1]{\textcolor{deepbrown}{\textbf{#1}}}
-
 \newcommand{\comment}[1]{}
+
+% -----------------
+% PAD LEADING ZEROS
+% -----------------
+% Usage: \zeropad[3]{7} -> 007
+\newcommand\zeropad[2]{%
+  \ifnum#2<0\relax%
+    {\ensuremath-}\zeropadA{#1}{\the\numexpr#2*-1\relax}%
+  \else%
+    \zeropadA{#1}{#2}%
+  \fi%
+}
+\def\zeropadA#1#2{%
+  \ifnum1#2<1#1
+    \zeropadA{#1}{0#2}%
+  \else%
+    #2%
+  \fi%
+}
 
 % -----------------
 % SPACING COMMANDS
